@@ -35,3 +35,11 @@ SELECT
 FROM sales_orders
 GROUP BY category, product_name
 ORDER BY category, total_sales DESC;
+-- Q5: Customers with total sales above 1000, biggest first
+SELECT
+    customer_name,
+    SUM(quantity * unit_price) AS total_sales
+FROM sales_orders
+GROUP BY customer_name
+HAVING SUM(quantity * unit_price) > 1000
+ORDER BY total_sales DESC;
