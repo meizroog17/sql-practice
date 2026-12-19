@@ -43,3 +43,40 @@ FROM sales_orders
 GROUP BY customer_name
 HAVING SUM(quantity * unit_price) > 1000
 ORDER BY total_sales DESC;
+-- Q5: Customers with total sales above 1000, biggest first
+SELECT
+    customer_name,
+    SUM(quantity * unit_price) AS total_sales
+FROM sales_orders
+GROUP BY customer_name
+HAVING SUM(quantity * unit_price) > 1000
+ORDER BY total_sales DESC;
+
+-- Q6: Regions with total sales above 2000, biggest first
+SELECT
+    region,
+    SUM(quantity * unit_price) AS total_sales
+FROM sales_orders
+GROUP BY region
+HAVING SUM(quantity * unit_price) > 2000
+ORDER BY total_sales DESC;
+
+-- Q7: Customers with more than 2 orders, sorted by name A-Z
+SELECT
+    customer_name,
+    COUNT(*) AS number_of_orders
+FROM sales_orders
+GROUP BY customer_name
+HAVING COUNT(*) > 2
+ORDER BY customer_name;
+
+-- Q8: WHERE + HAVING together: North and East orders only,
+-- customers with total sales above 500, biggest first
+SELECT
+    customer_name,
+    SUM(quantity * unit_price) AS total_sales
+FROM sales_orders
+WHERE region IN ('North', 'East')
+GROUP BY customer_name
+HAVING SUM(quantity * unit_price) > 500
+ORDER BY total_sales DESC;
