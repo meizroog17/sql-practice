@@ -1,0 +1,37 @@
+-- =====================================================
+-- SQL Practice 01: GROUP BY, ORDER BY, aggregates
+-- Database: SalesExplorer | Table: sales_orders
+-- =====================================================
+
+-- Q1: Total quantity sold per category, biggest first
+SELECT
+    category,
+    SUM(quantity) AS total_quantity
+FROM sales_orders
+GROUP BY category
+ORDER BY total_quantity DESC;
+
+-- Q2: Number of orders per customer, most orders first (ties sorted by name A-Z)
+SELECT
+    customer_name,
+    COUNT(*) AS number_of_orders
+FROM sales_orders
+GROUP BY customer_name
+ORDER BY number_of_orders DESC, customer_name;
+
+-- Q3: Average order value per region, highest first
+SELECT
+    region,
+    ROUND(AVG(quantity * unit_price), 2) AS avg_order_value
+FROM sales_orders
+GROUP BY region
+ORDER BY avg_order_value DESC, region;
+
+-- Q4: Total sales per category and product, category A-Z, then biggest total first
+SELECT
+    category,
+    product_name,
+    SUM(quantity * unit_price) AS total_sales
+FROM sales_orders
+GROUP BY category, product_name
+ORDER BY category, total_sales DESC;
