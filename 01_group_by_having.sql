@@ -78,5 +78,16 @@ SELECT
 FROM sales_orders
 WHERE region IN ('North', 'East')
 GROUP BY customer_name
+    -- Q9: East region orders with an order total above 500, biggest first
+-- (row-level filter with WHERE, no grouping needed)
+SELECT
+    order_id,
+    customer_name,
+    product_name,
+    quantity * unit_price AS order_total
+FROM sales_orders
+WHERE region = 'East'
+  AND quantity * unit_price > 500
+ORDER BY order_total DESC;
 HAVING SUM(quantity * unit_price) > 500
 ORDER BY total_sales DESC;
