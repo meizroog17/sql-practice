@@ -99,3 +99,23 @@ SELECT
 FROM sales_orders
 WHERE quantity > 1
 ORDER BY quantity DESC;
+-- Q2: Total quantity per region
+SELECT region, SUM(quantity) AS total_quantity
+FROM sales_orders
+GROUP BY region
+ORDER BY total_quantity DESC;
+
+-- Q3: Regions with total quantity above 10
+SELECT region, SUM(quantity) AS total_quantity
+FROM sales_orders
+GROUP BY region
+HAVING SUM(quantity) > 10
+ORDER BY total_quantity DESC;
+
+-- Q4: Orders with quantity above 1, regions with total above 5
+SELECT region, SUM(quantity) AS total_quantity
+FROM sales_orders
+WHERE quantity > 1
+GROUP BY region
+HAVING SUM(quantity) > 5
+ORDER BY total_quantity DESC;
