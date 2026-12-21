@@ -91,3 +91,11 @@ WHERE region = 'East'
 ORDER BY order_total DESC;
 HAVING SUM(quantity * unit_price) > 500
 ORDER BY total_sales DESC;
+-- Q1: Orders with quantity greater than 1, largest first
+SELECT
+    order_id,
+    customer_name,
+    quantity
+FROM sales_orders
+WHERE quantity > 1
+ORDER BY quantity DESC;
