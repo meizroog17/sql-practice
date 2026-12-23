@@ -119,3 +119,50 @@ WHERE quantity > 1
 GROUP BY region
 HAVING SUM(quantity) > 5
 ORDER BY total_quantity DESC;
+-- SQL practice case: bike shop manager's sales report
+USE SalesExplorer;
+
+-- 1. Data check: any orders missing quantity or unit price?
+SELECT
+    order_id,
+    quantity,
+    unit_price
+FROM sales_orders
+WHERE quantity IS NULL
+   OR unit_price IS NULL;
+
+-- 2. Product list: different products with "Bike " in the name
+SELECT DISTINCT
+    product_name
+FROM sales_orders
+WHERE product_name LIKE '%Bike %'
+ORDER BY product_name;
+
+-- 3. The 3 biggest orders by value in the East region
+SELECT TOP 3
+    order_id,
+    customer_name,
+    quantity * unit_price AS order_total
+FROM sales_orders
+WHERE region = 'East'
+ORDER BY order_total DESC;
+
+-- 4. Category performance: number of orders and total sales
+SELECT
+    category,
+    COUNT(*) AS order_count,
+    SUM(quantity * unit_price) AS total_sales
+FROM sales_orders
+GROUP BY category
+ORDER BY total_sales DESC;
+
+-- 5. Top 3 customers spending more than 1000, excluding Clothing
+SELECT TOP 3
+    customer_name,
+    COUNT(*) AS order_count,
+    SUM(quantity * unit_price) AS total_sales
+FROM sales_orders
+WHERE category <> 'Clothing'
+GROUP BY customer_name
+HAVING SUM(quantity * unit_price) > 1000
+ORDER BY total_sales DESC;
