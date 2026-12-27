@@ -184,3 +184,11 @@ GROUP BY
         ELSE 'Low'
     END
 ORDER BY total_sales DESC;
+-- Q5: Number of large orders (1000 or more) vs other orders, by region
+SELECT
+    region,
+    SUM(CASE WHEN quantity * unit_price >= 1000 THEN 1 ELSE 0 END) AS high_orders,
+    SUM(CASE WHEN quantity * unit_price < 1000 THEN 1 ELSE 0 END) AS other_orders
+FROM sales_orders
+GROUP BY region
+ORDER BY other_orders DESC;
