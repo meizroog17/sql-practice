@@ -166,3 +166,21 @@ WHERE category <> 'Clothing'
 GROUP BY customer_name
 HAVING SUM(quantity * unit_price) > 1000
 ORDER BY total_sales DESC;
+-- Q3: Number of orders and total sales for each order level
+-- High: 1000 or more | Medium: 100 to below 1000 | Low: below 100
+SELECT
+    CASE
+        WHEN quantity * unit_price >= 1000 THEN 'High'
+        WHEN quantity * unit_price >= 100  THEN 'Medium'
+        ELSE 'Low'
+    END AS order_level,
+    COUNT(*) AS orders_count,
+    SUM(quantity * unit_price) AS total_sales
+FROM sales_orders
+GROUP BY
+    CASE
+        WHEN quantity * unit_price >= 1000 THEN 'High'
+        WHEN quantity * unit_price >= 100  THEN 'Medium'
+        ELSE 'Low'
+    END
+ORDER BY total_sales DESC;
