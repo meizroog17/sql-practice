@@ -192,3 +192,15 @@ SELECT
 FROM sales_orders
 GROUP BY region
 ORDER BY other_orders DESC;
+-- Final challenge: region performance summary
+SELECT
+    region,
+    COUNT(*) AS orders_count,
+    SUM(quantity * unit_price) AS total_sales,
+    SUM(CASE WHEN quantity * unit_price >= 1000 THEN 1 ELSE 0 END) AS high_orders,
+    CASE WHEN SUM(quantity * unit_price) >= 2000 THEN 'Strong'
+         ELSE 'Normal'
+    END AS region_level
+FROM sales_orders
+GROUP BY region
+ORDER BY total_sales DESC;
