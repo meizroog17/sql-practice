@@ -204,3 +204,12 @@ SELECT
 FROM sales_orders
 GROUP BY region
 ORDER BY total_sales DESC;
+SELECT
+    region,
+    SUM(quantity * unit_price) AS total_sales,
+    COUNT(*) AS total_orders
+FROM sales_orders
+WHERE quantity > 1
+GROUP BY region
+HAVING SUM(quantity * unit_price) > 500
+ORDER BY total_sales DESC;
