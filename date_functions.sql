@@ -47,3 +47,12 @@ SELECT
 FROM sales_orders
 GROUP BY customer_name
 ORDER BY days_since_last_order DESC;
+-- 4. Customers with no order in more than 630 days
+SELECT
+    customer_name,
+    MAX(order_date) AS last_order_date,
+    DATEDIFF(day, MAX(order_date), GETDATE()) AS days_since_last_order
+FROM sales_orders
+GROUP BY customer_name
+HAVING DATEDIFF(day, MAX(order_date), GETDATE()) > 630
+ORDER BY days_since_last_order DESC;
