@@ -56,3 +56,12 @@ FROM sales_orders
 GROUP BY customer_name
 HAVING DATEDIFF(day, MAX(order_date), GETDATE()) > 630
 ORDER BY days_since_last_order DESC;
+-- 6. Orders placed in February 2025 (oldest first)
+SELECT
+    order_id,
+    customer_name,
+    order_date
+FROM sales_orders
+WHERE order_date >= '2025-02-01'
+  AND order_date <  '2025-03-01'
+ORDER BY order_date ASC;
