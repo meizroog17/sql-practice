@@ -65,3 +65,13 @@ FROM sales_orders
 WHERE order_date >= '2025-02-01'
   AND order_date <  '2025-03-01'
 ORDER BY order_date ASC;
+-- 7. Monthly orders and sales, March to April 2025
+SELECT
+    DATENAME(month, order_date) AS month_name,
+    COUNT(*) AS orders_count,
+    SUM(quantity * unit_price) AS total_sales
+FROM sales_orders
+WHERE order_date >= '2025-03-01'
+  AND order_date <  '2025-05-01'
+GROUP BY MONTH(order_date), DATENAME(month, order_date)
+ORDER BY MONTH(order_date);
